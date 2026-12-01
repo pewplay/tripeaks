@@ -1,0 +1,64 @@
+{
+  "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
+  "title": "TriPeaks",
+  "description": "Clear three peaks of cards by playing one rank higher or lower and build long chains. Free TriPeaks solitaire in your browser.",
+  "about": "TriPeaks is a fast, relaxing solitaire with a satisfying rhythm. Twenty-eight cards form three mountain peaks, bottom row face up. Your goal is to clear them all onto the waste pile.\n\nYou can play any uncovered card that is exactly one rank higher or one rank lower than the open card on the waste pile, regardless of suit. A Seven can go on a Six or an Eight, then a Nine on that Eight, and so on. When a card is uncovered it turns face up. If no card fits, draw a new one from the deck, but drawing ends your chain.\n\nEvery card in a row of moves scores more than the last, so long chains are the key to a high score. Reaching the top of a peak earns a bonus, and clearing all three peaks with cards still in the deck earns even more. Choose Easy to see the next card in the deck, Classic for the standard rules, or Hard to stop Kings and Aces from connecting.",
+  "howToPlay": "Tap an uncovered card that is one higher or one lower than the open card at the bottom. When no card fits, tap the deck to turn a new card. Clear all 28 cards from the three peaks to win.",
+  "controls": [
+    {
+      "input": "Tap / Click",
+      "action": "Play a card or draw from the deck"
+    },
+    {
+      "input": "Space",
+      "action": "Draw a card"
+    },
+    {
+      "input": "Z",
+      "action": "Undo"
+    },
+    {
+      "input": "Esc / P",
+      "action": "Pause"
+    }
+  ],
+  "tips": [
+    "Look for the longest chain before you play the first card.",
+    "Prefer cards that uncover face-down cards in the peaks.",
+    "When two cards fit, keep the one that continues the chain for later.",
+    "Undo is free: use it to explore a different path."
+  ],
+  "faq": [
+    {
+      "question": "Is TriPeaks free to play?",
+      "answer": "Yes. TriPeaks is free and runs in your browser, with no download or account."
+    },
+    {
+      "question": "Can a King go on an Ace?",
+      "answer": "On Easy and Classic, yes: Kings and Aces connect. On Hard they do not."
+    },
+    {
+      "question": "How is the score calculated?",
+      "answer": "Each card in a chain scores ten points more than the previous one. Peaks give 250 points, and clearing the board gives 500 plus 50 for each card left in the deck."
+    }
+  ],
+  "category": "Card",
+  "tags": [
+    "tripeaks",
+    "solitaire",
+    "cards",
+    "patience",
+    "chain"
+  ],
+  "author": "PewPlay",
+  "playMode": "SinglePlayer",
+  "orientation": "any",
+  "cover": "cover.jpg",
+  "screenshots": [
+    "screenshots/1.jpg",
+    "screenshots/2.jpg",
+    "screenshots/3.jpg"
+  ],
+  "added": "2026-12-01",
+  "draft": false
+}

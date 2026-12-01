@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TriPeaks</title>
+  <link rel="stylesheet" href="style.css">
+  <style>:root { --bg: #1b3a5a; --accent: #ff8a3d; }</style>
+</head>
+<body>
+  <main id="game-container">
+    <canvas id="game" aria-label="TriPeaks game area"></canvas>
+
+    <div class="topbar">
+      <button id="pause-btn" class="icon-btn" type="button" aria-label="Pause"></button>
+      <button id="mute-btn" class="icon-btn" type="button" aria-label="Mute"></button>
+    </div>
+
+    <!-- Menu / pausa / fine partita -->
+    <div id="overlay" class="overlay">
+      <div class="overlay-content">
+        <h1 id="overlay-title"></h1>
+        <p id="overlay-text"></p>
+        <div id="overlay-choices"></div>
+        <div id="overlay-buttons"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Percorsi SEMPRE relativi: il gioco viene pubblicato in /<nome-repo>/play/ -->
+  <script>window.PP_INFO = {"howToPlay": "Tap an uncovered card that is one higher or one lower than the open card at the bottom. When no card fits, tap the deck to turn a new card. Clear all 28 cards from the three peaks to win.", "controls": [{"input": "Tap / Click", "action": "Play a card or draw from the deck"}, {"input": "Space", "action": "Draw a card"}, {"input": "Z", "action": "Undo"}, {"input": "Esc / P", "action": "Pause"}], "tips": ["Look for the longest chain before you play the first card.", "Prefer cards that uncover face-down cards in the peaks.", "When two cards fit, keep the one that continues the chain for later.", "Undo is free: use it to explore a different path."]};</script>
+  <script src="kit.js"></script>
+  <script src="art.js"></script>
+  <script src="cards.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
