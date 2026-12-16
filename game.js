@@ -1,5 +1,8 @@
 // ================================================================
-//  TRIPEAKS — PewPlay (originale PewPlay, revisionato 15/12/2026)
+//  TRIPEAKS — PewPlay, alba alpina: pannello modalità alto-sinistra,
+//  punteggio grande alto-centro con barra picchi, fullscreen rosso +
+//  pausa/suono alto-destra (anche in menu), barra azioni crema in basso.
+//  Carte toccate direttamente (anche il mazzo): niente pulsanti touch.
 //  Mantenuti: tre picchi di 28 carte (riga bassa scoperta), si
 //  gioca una carta scoperta di un valore sopra o sotto la carta
 //  aperta, livelli Easy (Re-Asso collegati + prossima carta
@@ -25,8 +28,9 @@
   var C = window.Cards;
   var $ = function (id) { return document.getElementById(id); };
   var canvas = $('game'), ctx = canvas.getContext('2d');
-  var startEl = $('start'), overlayEl = $('overlay'), hudEl = $('hud'),
-      cornerEl = $('corner'), barEl = $('bar'), msgEl = $('msg'), srEl = $('sr-status');
+  var startEl = $('start'), overlayEl = $('overlay'), hudEl = $('hud-mode'),
+      scoreEl = $('scoreboard'), barEl = $('bar'), msgEl = $('msg'), srEl = $('sr-status'),
+      btnPause = $('btn-pause'), btnFs = $('btn-fullscreen');
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var LEVELS = [
@@ -205,7 +209,7 @@
   function enterGame() {
     state = 'playing';
     startEl.classList.add('hidden'); overlayEl.classList.add('hidden');
-    hudEl.classList.remove('hidden'); cornerEl.classList.remove('hidden'); barEl.classList.remove('hidden');
+    hudEl.classList.remove('hidden'); scoreEl.classList.remove('hidden'); btnPause.classList.remove('hidden'); barEl.classList.remove('hidden');
     cursorIdx = 0; kbActive = false;
     layout(); updateHud();
   }
@@ -421,7 +425,7 @@
 
   // ── geometria (originale, con spazio per HUD e barra azioni) ──
   function layout() {
-    var topPad = 64, bottomPad = 86, pad = 10;
+    var topPad = W <= 640 ? 152 : H <= 520 ? 86 : 116, bottomPad = H <= 520 ? 78 : 94, pad = 10;
     var portrait = W / H < 0.85;
     var k = portrait ? 0.74 : 1.04, ov = portrait ? 0.58 : 0.5;
     var cw = Math.min(
@@ -470,16 +474,40 @@
   }
   function draw() {
     var light = document.documentElement.getAttribute('data-theme') === 'light';
-    var g = ctx.createRadialGradient(W / 2, H * 0.38, 20, W / 2, H / 2, Math.max(W, H) * 0.85);
-    if (light) { g.addColorStop(0, '#2f6da3'); g.addColorStop(1, '#1e4a6e'); }
-    else { g.addColorStop(0, '#1e4a6e'); g.addColorStop(1, '#10263e'); }
+    // alba alpina: cielo caldo in alto, feltro blu in basso, sole dietro la cima centrale
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    if (light) { g.addColorStop(0, '#f7c873'); g.addColorStop(0.34, '#e88a4a'); g.addColorStop(0.58, '#3a6d8f'); g.addColorStop(1, '#1e4a6e'); }
+    else { g.addColorStop(0, '#8a5a6d'); g.addColorStop(0.3, '#5a4a6d'); g.addColorStop(0.58, '#274d6d'); g.addColorStop(1, '#122a44'); }
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.save();
+    var sun = ctx.createRadialGradient(W / 2, H * 0.3, 10, W / 2, H * 0.3, Math.max(W, H) * 0.55);
+    sun.addColorStop(0, 'rgba(255,243,214,.85)'); sun.addColorStop(0.25, 'rgba(255,209,102,.35)'); sun.addColorStop(1, 'rgba(255,209,102,0)');
+    ctx.fillStyle = sun; ctx.fillRect(0, 0, W, H);
+    // creste lontane con neve, dietro le carte
+    ctx.globalAlpha = 0.5; ctx.fillStyle = light ? '#2e5f7e' : '#1a3650';
+    [[-0.08, 0.62, 0.3], [0.22, 0.52, 0.34], [0.58, 0.6, 0.3], [0.84, 0.5, 0.28]].forEach(function (m) {
+      var bx = m[0] * W, by = H * 0.86, bw = m[2] * W, topY = H * (1 - m[1]);
+      ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx + bw / 2, topY); ctx.lineTo(bx + bw, by); ctx.closePath(); ctx.fill();
+      ctx.save(); ctx.globalAlpha = 0.85; ctx.fillStyle = '#fffdf8';
+      ctx.beginPath(); var sx = bx + bw / 2;
+      ctx.moveTo(sx, topY); ctx.lineTo(sx + bw * 0.09, topY + (by - topY) * 0.18);
+      ctx.lineTo(sx + bw * 0.03, topY + (by - topY) * 0.13); ctx.lineTo(sx, topY + (by - topY) * 0.2);
+      ctx.lineTo(sx - bw * 0.04, topY + (by - topY) * 0.13); ctx.lineTo(sx - bw * 0.09, topY + (by - topY) * 0.18);
+      ctx.closePath(); ctx.fill(); ctx.restore();
+    });
+    // pineta in basso ai lati + radura di feltro sotto le carte
+    ctx.globalAlpha = 1; ctx.fillStyle = light ? 'rgba(20,58,64,.55)' : 'rgba(8,28,40,.7)';
+    for (var px = -10; px < W + 20; px += 34) {
+      var ph = 26 + ((px * 37) % 23 + 23) % 23;
+      ctx.beginPath(); ctx.moveTo(px, H); ctx.lineTo(px + 11, H - ph); ctx.lineTo(px + 22, H); ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
     if (!tab) return;
     layout();
     var cw = geo.cw, ch = geo.ch;
     // tre profili di montagna incisi nel panno (originali)
     ctx.save();
-    ctx.globalAlpha = 0.09; ctx.fillStyle = '#ffffff';
+    ctx.globalAlpha = 0.16; ctx.fillStyle = '#ffe9a8';
     var base = geo.y0 + ch * (1 + 3 * geo.ov) + 4;
     [0, 1, 2].forEach(function (k) {
       var cx = geo.x0 + (1.5 + 3 * k) * geo.unit + cw / 2;
@@ -607,7 +635,7 @@
       time += dt;
       if (Math.floor(time) !== loop._sec) {
         loop._sec = Math.floor(time);
-        if (Math.floor(time) % 5 === 0) { save(); updateHud(); }
+        updateHud(); if (Math.floor(time) % 5 === 0) save();
       }
     }
     flying.forEach(function (f) { f.t += dt * 4.2; });
@@ -681,6 +709,7 @@
     if (tag === 'INPUT') return;
     if (state === 'menu') return;
     if (e.code === 'KeyM') { toggleSound(); return; }
+    if (e.code === 'Escape' && fsElement()) return; // Esc exits fullscreen, no pause/resume
     if (state === 'paused') { if (e.code === 'Escape' || e.code === 'KeyP') resume(); return; }
     if (state !== 'playing') return;
     var handled = true;
@@ -711,10 +740,13 @@
   // ── HUD / messaggi / pannelli ──
   function updateHud() {
     if (!tab) return;
-    $('hud-score').textContent = score + ' pts · ' + fmt(time);
-    $('hud-left').textContent = left() + ' left · #' + gameNo;
-    $('hud-chain').textContent = LEVELS[level].label +
-      (chain > 1 ? ' · chain ×' + chain : bestChain > 1 ? ' · best ×' + bestChain : '');
+    $('hud-mode-name').textContent = LEVELS[level].label + ' · Deal #' + gameNo;
+    $('hud-mode-sub').textContent = LEVELS[level].desc + ' · ±1';
+    $('hud-score').textContent = score;
+    $('hud-left').textContent = left() + ' left · ' + fmt(time);
+    $('hud-bar').style.width = ((28 - left()) / 28 * 100) + '%';
+    $('hud-chain').textContent = chain > 1 ? 'Chain ×' + chain + ' · best ×' + bestChain
+      : bestChain > 1 ? 'Best chain ×' + bestChain : 'Clear all three peaks';
     $('btn-undo').disabled = !history.length || overKind === 'win';
     $('btn-draw').disabled = !!overKind || !stock.length;
     $('btn-hint').disabled = !!overKind;
@@ -762,13 +794,16 @@
     if (state === 'playing' || state === 'paused') save();
     state = 'menu'; overKind = null; loseAt = 0;
     overlayEl.classList.add('hidden');
-    hudEl.classList.add('hidden'); cornerEl.classList.add('hidden'); barEl.classList.add('hidden');
+    hudEl.classList.add('hidden'); scoreEl.classList.add('hidden'); btnPause.classList.add('hidden'); barEl.classList.add('hidden');
     msgEl.classList.add('hidden');
     refreshStart();
     startEl.classList.remove('hidden');
   }
+  var fsGuardUntil = 0;
   document.addEventListener('visibilitychange', function () { if (document.hidden && state === 'playing') pause(); });
-  window.addEventListener('blur', function () { if (state === 'playing') pause(); });
+  window.addEventListener('blur', function () {
+    if (state === 'playing' && performance.now() > fsGuardUntil) pause();
+  });
 
   function toggleSound() {
     muted = !muted; store.set('muted', muted); paintSound();
@@ -781,6 +816,35 @@
   }
   $('btn-sound').addEventListener('click', function (e) { toggleSound(); e.currentTarget.blur(); });
   $('btn-pause').addEventListener('click', function (e) { pause(); e.currentTarget.blur(); });
+
+  // fullscreen: red button inside the game, also in the menu.
+  // iPhone Safari has no element fullscreen: button hidden.
+  // If the request is refused (iframe without allowfullscreen) it hides.
+  function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function fsSupported() {
+    var el = document.documentElement;
+    return !!((document.fullscreenEnabled || document.webkitFullscreenEnabled) &&
+              (el.requestFullscreen || el.webkitRequestFullscreen));
+  }
+  function syncFs() { btnFs.setAttribute('aria-label', fsElement() ? 'Exit fullscreen' : 'Enter fullscreen'); }
+  if (!fsSupported()) btnFs.classList.add('hidden');
+  document.addEventListener('fullscreenchange', function () { fsGuardUntil = performance.now() + 800; syncFs(); resize(); });
+  document.addEventListener('webkitfullscreenchange', function () { fsGuardUntil = performance.now() + 800; syncFs(); resize(); });
+  btnFs.addEventListener('click', function (e) {
+    e.currentTarget.blur(); fsGuardUntil = performance.now() + 800;
+    try {
+      var pr;
+      if (fsElement()) pr = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen();
+      else {
+        var el = document.documentElement;
+        pr = el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen();
+      }
+      if (pr && pr.catch) pr.catch(function () { btnFs.classList.add('hidden'); });
+    } catch (err) { btnFs.classList.add('hidden'); }
+  });
+  [btnFs, btnPause, $('btn-sound')].forEach(function (b) {
+    b.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+  });
   $('btn-undo').addEventListener('click', function (e) { undo(); e.currentTarget.blur(); });
   $('btn-hint').addEventListener('click', function (e) { showHint(); e.currentTarget.blur(); });
   $('btn-draw').addEventListener('click', function (e) { draw1(); e.currentTarget.blur(); });
