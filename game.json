@@ -1,16 +1,16 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "TriPeaks",
-  "description": "Clear three peaks of cards by playing one rank higher or lower and build long chains. Free TriPeaks solitaire in your browser.",
-  "about": "TriPeaks is a fast, relaxing solitaire with a satisfying rhythm. Twenty-eight cards form three mountain peaks, bottom row face up. Your goal is to clear them all onto the waste pile.\n\nYou can play any uncovered card that is exactly one rank higher or one rank lower than the open card on the waste pile, regardless of suit. A Seven can go on a Six or an Eight, then a Nine on that Eight, and so on. When a card is uncovered it turns face up. If no card fits, draw a new one from the deck, but drawing ends your chain.\n\nEvery card in a chain scores more than the last, so long chains are the key to a high score. Reaching the top of a peak earns a bonus, and clearing all three peaks with cards still in the deck earns even more. Choose Easy to see the next card in the deck, Classic for the standard rules, or Hard to stop Kings and Aces from connecting. Every deal has a number, so you can replay one you almost cleared: type it on the start screen, or press Same deal after a game. Your game is saved automatically, so Continue picks it up exactly where you left it, and the Hint button shows the longest chain you can play with the face-up cards.",
-  "howToPlay": "Tap an uncovered card that is one higher or one lower than the open card at the bottom. When no card fits, tap the deck to turn a new card. Clear all 28 cards from the three peaks to win. Undo takes back any move, and your game is saved automatically.",
+  "description": "Clear three dawn-lit peaks of cards by playing one rank higher or lower and build long chains. Free TriPeaks solitaire in your browser.",
+  "about": "TriPeaks is a fast, relaxing solitaire with a satisfying rhythm. Twenty-eight cards form three mountain peaks, bottom row face up. Your goal is to clear them all onto the waste pile.\n\nYou can play any uncovered card that is exactly one rank higher or one rank lower than the open card on the waste pile, regardless of suit. A Seven can go on a Six or an Eight, then a Nine on that Eight, and so on. When a card is uncovered it turns face up. If no card fits, draw a new one from the deck, but drawing ends your chain.\n\nEvery card in a chain scores more than the last, so long chains are the key to a high score. Reaching the top of a peak earns a bonus, and clearing all three peaks with cards still in the deck earns even more. The score sits big at the top centre with a bar showing how much of the peaks you have cleared, the level and deal number at the top left, and Undo, Hint and DRAW in the cream bar at the bottom. Choose Easy to see the next card in the deck, Classic for the standard rules, or Hard to stop Kings and Aces from connecting. The red button at the top right switches fullscreen on and off from inside the game, in the menu too, so you can always get back out. Every deal has a number, so you can replay one you almost cleared: type it on the start screen, or press Same deal after a game. Your game is saved automatically, so Continue picks it up exactly where you left it, and the Hint button shows the longest chain you can play with the face-up cards.",
+  "howToPlay": "Tap an uncovered card that is one higher or one lower than the open card at the bottom. When no card fits, tap the deck (or DRAW) to turn a new card. Clear all 28 cards from the three peaks to win. Undo takes back any move, Hint shows the longest face-up chain, and your game is saved automatically.",
   "controls": [
     {
       "input": "Tap / Click",
       "action": "Play a card or draw from the deck"
     },
     {
-      "input": "Deck",
+      "input": "DRAW button",
       "action": "Draw a card (Space / D)"
     },
     {
@@ -26,8 +26,12 @@
       "action": "Undo the last move"
     },
     {
+      "input": "Red button, top right",
+      "action": "Fullscreen on/off, also from the menu"
+    },
+    {
       "input": "Esc / P",
-      "action": "Pause"
+      "action": "Pause (in fullscreen, Esc leaves fullscreen)"
     },
     {
       "input": "M",
@@ -39,7 +43,8 @@
     "Prefer cards that uncover face-down cards in the peaks.",
     "When two cards fit, keep the one that continues the chain for later.",
     "Undo is free: use it to explore a different path.",
-    "On Easy, check the next deck card before breaking a chain."
+    "On Easy, check the next deck card before breaking a chain.",
+    "On a phone, tap the red button top right for fullscreen; tap it again to come back out."
   ],
   "faq": [
     {
@@ -57,6 +62,10 @@
     {
       "question": "Can every deal be cleared?",
       "answer": "No. TriPeaks depends on the order of the cards. In our simulations a bot that always followed the Hint cleared about half of Classic games and about 1 in 5 Hard games. Planning your chains and using Undo beats the bot."
+    },
+    {
+      "question": "How do I use fullscreen?",
+      "answer": "Tap the red button at the top right: it works in the menu and during the game, and tapping it again (or pressing Esc) leaves fullscreen. On iPhone, where Safari does not offer element fullscreen, the button is hidden."
     }
   ],
   "category": "Card",
