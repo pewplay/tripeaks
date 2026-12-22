@@ -1,9 +1,10 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "TriPeaks",
-  "description": "Clear three dawn-lit peaks of cards by playing one rank higher or lower and build long chains. Free TriPeaks solitaire in your browser.",
-  "about": "TriPeaks is a fast, relaxing solitaire with a satisfying rhythm. Twenty-eight cards form three mountain peaks, bottom row face up. Your goal is to clear them all onto the waste pile.\n\nYou can play any uncovered card that is exactly one rank higher or one rank lower than the open card on the waste pile, regardless of suit. A Seven can go on a Six or an Eight, then a Nine on that Eight, and so on. When a card is uncovered it turns face up. If no card fits, draw a new one from the deck, but drawing ends your chain.\n\nEvery card in a chain scores more than the last, so long chains are the key to a high score. Reaching the top of a peak earns a bonus, and clearing all three peaks with cards still in the deck earns even more. The score sits big at the top centre with a bar showing how much of the peaks you have cleared, the level and deal number at the top left, and Undo, Hint and DRAW in the cream bar at the bottom. Choose Easy to see the next card in the deck, Classic for the standard rules, or Hard to stop Kings and Aces from connecting. The red button at the top right switches fullscreen on and off from inside the game, in the menu too, so you can always get back out. Every deal has a number, so you can replay one you almost cleared: type it on the start screen, or press Same deal after a game. Your game is saved automatically, so Continue picks it up exactly where you left it, and the Hint button shows the longest chain you can play with the face-up cards.",
-  "howToPlay": "Tap an uncovered card that is one higher or one lower than the open card at the bottom. When no card fits, tap the deck (or DRAW) to turn a new card. Clear all 28 cards from the three peaks to win. Undo takes back any move, Hint shows the longest face-up chain, and your game is saved automatically.",
+  "seoTitle": "TriPeaks: Free Solitaire Card Game Online",
+  "description": "TriPeaks solitaire free online: clear three peaks of cards by playing one rank higher or lower, and build long chains for a high score.",
+  "about": "TriPeaks is a fast, relaxing solitaire with a satisfying rhythm. Twenty-eight cards form three mountain peaks, bottom row face up. Your goal is to clear them all onto the waste pile.\n\nYou can play any uncovered card that is exactly one rank higher or one rank lower than the open card on the waste pile, regardless of suit. A Seven can go on a Six or an Eight, then a Nine on that Eight, and so on. When a card is uncovered it turns face up. If no card fits, draw a new one from the deck, but drawing ends your chain.\n\nEvery card in a chain scores more than the last, so long chains are the key to a high score. Reaching the top of a peak earns a bonus, and clearing all three peaks with cards still in the deck earns even more. The score sits big at the top centre with a bar showing how much of the peaks you have cleared, the level and deal number at the top left, and Undo, Hint and DRAW in the cream bar at the bottom. Choose Easy to see the next card in the deck, Classic for the standard rules, or Hard to stop Kings and Aces from connecting. Every deal has a number, so you can replay one you almost cleared: type it on the start screen, or press Same deal after a game. Your game is saved automatically, so Continue picks it up exactly where you left it, and the Hint button shows the longest chain you can play with the face-up cards.",
+  "howToPlay": "The goal of TriPeaks is to clear 28 cards from three peaks onto the waste pile. Tap an uncovered card that is one rank higher or lower than the open waste card, whatever its suit. Cards underneath turn face up as they are freed. When nothing fits, tap the deck or DRAW for a new card, which ends your chain.\n\nYou win by clearing all three peaks. Each card in a chain scores more than the one before, and finished peaks and unused deck cards earn bonuses. Easy shows the next deck card, Classic uses standard rules, and Hard stops Kings and Aces from connecting. Undo takes back moves, Hint shows the longest face-up chain, deals are numbered for replay, and your game is saved.",
   "controls": [
     {
       "input": "Tap / Click",
@@ -43,10 +44,17 @@
     "Prefer cards that uncover face-down cards in the peaks.",
     "When two cards fit, keep the one that continues the chain for later.",
     "Undo is free: use it to explore a different path.",
-    "On Easy, check the next deck card before breaking a chain.",
-    "On a phone, tap the red button top right for fullscreen; tap it again to come back out."
+    "On Easy, check the next deck card before breaking a chain."
   ],
   "faq": [
+    {
+      "question": "How do you play TriPeaks Solitaire?",
+      "answer": "Remove uncovered cards that are one step above or below the top waste card, building long chains. Draw from the deck when stuck, and try to empty all three peaks."
+    },
+    {
+      "question": "How do you get a high score in TriPeaks?",
+      "answer": "Look for the longest chain before moving, since each card in it is worth more. Favour cards that uncover hidden ones, and use Undo to try a different path."
+    },
     {
       "question": "Is TriPeaks free to play?",
       "answer": "Yes. TriPeaks is free and runs in your browser, with no download or account."
